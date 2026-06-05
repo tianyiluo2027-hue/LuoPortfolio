@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tianyi Luo | Data-Driven Storyteller</title>
+    <style>
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background-color: #fafafa;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 20px;
+        }
+
+        .nav-brand {
+            font-family: 'Georgia', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #1a1a1a;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #4a4a4a;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #4E2A84;
+        }
+
+        /* Hero Section */
+        #hero {
+            padding-top: 120px;
+            padding-bottom: 80px;
+            text-align: center;
+        }
+
+        .hero-content h1 {
+            font-family: 'Georgia', serif;
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+            color: #1a1a1a;
+            line-height: 1.2;
+        }
+
+        .hero-content .tagline {
+            font-size: 1.3rem;
+            color: #4E2A84;
+            font-weight: 400;
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 60px 0;
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+        section:last-of-type {
+            border-bottom: none;
+        }
+
+        section h2 {
+            font-family: 'Georgia', serif;
+            font-size: 2.2rem;
+            margin-bottom: 3rem;
+            color: #1a1a1a;
+            text-align: center;
+        }
+
+        /* About Section */
+        .headshot {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 2rem;
+            display: block;
+            border: 3px solid #4E2A84;
+        }
+
+        #about p {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: #3a3a3a;
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .project-card {
+            background: white;
+            border: 1px solid #e0e0e0;
+            padding: 2rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .project-card:hover {
+            box-shadow: 0 8px 24px rgba(78, 42, 132, 0.12);
+            border-color: #4E2A84;
+            transform: translateY(-2px);
+        }
+
+        .project-card h3 {
+            font-family: 'Georgia', serif;
+            font-size: 1.4rem;
+            margin-bottom: 0.8rem;
+            color: #1a1a1a;
+        }
+
+        .project-card p {
+            font-size: 0.95rem;
+            color: #5a5a5a;
+            line-height: 1.7;
+        }
+
+        .project-card .project-subtitle {
+            font-size: 0.95rem;
+            color: #6b5491;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+        }
+
+        .experience-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            justify-content: center;
+            gap: 1.5rem;
+            max-width: 760px;
+            margin: 0 auto;
+        }
+
+        .experience-item {
+            padding: 1.6rem;
+            background: white;
+            border: 1px solid #e6e6e6;
+            border-radius: 4px;
+        }
+
+        .experience-item h3 {
+            font-family: 'Georgia', serif;
+            font-size: 1.1rem;
+            margin-bottom: 0.4rem;
+            color: #1a1a1a;
+        }
+
+        .experience-item p {
+            font-size: 0.95rem;
+            color: #4a4a4a;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        /* Contact Section */
+        #contact {
+            text-align: center;
+            padding-bottom: 80px;
+        }
+
+        .contact-content p {
+            font-size: 1rem;
+            color: #3a3a3a;
+            margin-bottom: 2rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .social-links a {
+            text-decoration: none;
+            color: #4E2A84;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: color 0.3s ease, text-decoration 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: #1a1a1a;
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #f5f5f5;
+            text-align: center;
+            padding: 2rem;
+            color: #7a7a7a;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1.5rem;
+                font-size: 0.9rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-content .tagline {
+                font-size: 1.1rem;
+            }
+
+            section h2 {
+                font-size: 1.8rem;
+            }
+
+            #hero {
+                padding-top: 100px;
+                padding-bottom: 60px;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .social-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            nav .container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .hero-content .tagline {
+                font-size: 1rem;
+            }
+
+            section h2 {
+                font-size: 1.5rem;
+            }
+
+            .container {
+                padding: 0 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <a href="#hero" class="nav-brand">TL</a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Tianyi (Zoe) Luo</h1>
+                <p class="tagline">A data-driven storyteller bridging consumer insight, culture, and strategy.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <h2>About</h2>
+            <img src="images/headshot.JPG" alt="Tianyi Luo" class="headshot">
+            <p>
+                I blend integrated marketing communications, consumer insight, and brand strategy to drive meaningful business outcomes. Through data-driven analysis and cultural storytelling, I uncover the human truths that shape consumer behavior. My background spans brand strategy, marketing analytics, and consumer research—disciplines that converge to solve real marketing challenges. I'm passionate about turning complex data into compelling narratives that resonate with audiences and inspire action.
+            </p>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience">
+        <div class="container">
+            <h2>Experience</h2>
+            <div class="experience-list">
+                <div class="experience-item">
+                    <h3>3M | Market Strategy Intern</h3>
+                    <p>Shaped B2B market growth plans for emerging robotics and embodied intelligence customers by anchoring customer needs, application scenarios, messaging, activation planning, and technical strengths into clear value propositions.</p>
+                </div>
+                <div class="experience-item">
+                    <h3>Lenovo | China Marketing Intern</h3>
+                    <p>Supported brand campaign planning and internal brand communication while refining short-form video and WeChat content for WAIC event support, improving consistency and execution efficiency across marketing channels.</p>
+                </div>
+                <div class="experience-item">
+                    <h3>STMicroelectronics | Sales Assistant Intern</h3>
+                    <p>Analyzed sales data and built Power BI visualizations to support distributor communication, quarterly sales tracking, and regional market performance insights for more informed sales planning.</p>
+                </div>
+                <div class="experience-item">
+                    <h3>ByteDance | Public Affairs Intern</h3>
+                    <p>Conducted competitive short-video platform research, creator account analysis, and content ecosystem trend mapping to generate product and operation recommendations grounded in creator behavior and platform shifts.</p>
+                </div>
+                <div class="experience-item">
+                    <h3>Nielsen | Market Research Assistant</h3>
+                    <p>Delivered functional beverage market analysis with regional/channel sales trends, market share insights, and visualized findings to guide product and regional strategy decisions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <div class="container">
+            <h2>Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <h3>SitStayRead</h3>
+                    <div class="project-subtitle">Nonprofit Brand Communication & Digital Content Optimization</div>
+                    <p>Refined digital storytelling and messaging for a nonprofit audience, optimizing content flow and brand communication to better connect mission-driven programs with supporters and volunteers.</p>
+                </div>
+                <div class="project-card">
+                    <h3>Pinterest</h3>
+                    <div class="project-subtitle">Credit Card Advertising Strategy Project</div>
+                    <p>Built an insight-led advertising strategy focused on relevance and user behavior, shaping campaign themes and media recommendations to strengthen acquisition messaging across platforms.</p>
+                </div>
+                <div class="project-card">
+                    <h3>3M</h3>
+                    <div class="project-subtitle">Emerging Robotics Customer Growth Strategy</div>
+                    <p>Mapped emerging robotics customer needs and application scenarios, then translated technical product strengths into targeted value propositions and activation plans for B2B growth.</p>
+                </div>
+                <div class="project-card">
+                    <h3>Greater China Business Conference</h3>
+                    <div class="project-subtitle">Event Marketing & Social Media Communication</div>
+                    <p>Designed event marketing and social media messaging to extend conference impact, aligning digital communications with regional business narratives and attendance engagement.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h2>Contact</h2>
+            <div class="contact-content">
+                <p>Let's connect and explore how data-driven strategy can solve your marketing challenges.</p>
+                <div class="social-links">
+                    <a href="https://www.linkedin.com/in/tianyi-luo-b6945922a/" target="_blank">LinkedIn</a>
+                    <a href="mailto:hello@tianyiluo.com">Email</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Tianyi Luo. All rights reserved.</p>
+    </footer>
+</body>
+</html>
